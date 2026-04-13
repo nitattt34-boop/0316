@@ -1,0 +1,33 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* 隱藏整個視窗的捲軸，讓 p5 畫布滿版 */
+}
+
+/* 將 p5.js 產生的畫布推到最底層 */
+canvas {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1; 
+}
+
+/* 視窗中央 DIV 的排版設定 */
+#myDiv {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* 確保完美置中 */
+  width: calc(100vw - 400px); /* 視窗寬度減去左右各 200px 內距 */
+  height: calc(100vh - 400px); /* 視窗高度減去上下各 200px 內距 */
+  border: 2px solid #333;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  z-index: 10; /* 確保 iframe 顯示在畫布上方 */
+}
+
+#myDiv iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
